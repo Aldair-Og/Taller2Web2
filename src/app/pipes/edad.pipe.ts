@@ -1,0 +1,25 @@
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'edad',
+  standalone: true
+})
+export class EdadPipe implements PipeTransform {
+
+  transform(fechanacimiento: string): number {
+    if(!fechanacimiento) return 0;
+
+    const nacimiento = new Date(fechanacimiento);
+    const hoy = new Date();
+    
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+
+    const mes = hoy.getMonth() - nacimiento.getMonth();
+
+    if(mes < 0  || (mes === 0 && hoy.getDate() < nacimiento.getDate())){
+      edad--;
+    }
+    return edad;
+  }
+
+}

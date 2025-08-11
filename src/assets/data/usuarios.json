@@ -1,0 +1,13 @@
+{
+  "usuarios": [
+    {
+      "id": "3262",
+      "nombre": "aldair",
+      "apellido": "Endara",
+      "telefono": "0962312906",
+      "direccion": "mena dos",
+      "edad": 18,
+      "password": "ald123"
+    }
+  ]
+}

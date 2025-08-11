@@ -1,0 +1,22 @@
+<body>
+    <form (ngSubmit)="login()" #loginForm="ngForm" class="container">
+        <h2>LOGIN</h2>
+        <div class="input-group">
+            <label>Usuario</label>
+            <input [(ngModel)]="usuario" type="text" id="usuario" name="usuario" placeholder="Ingresa tu Usuario"
+                required>
+        </div>
+        <div class="input-group">
+            <label>Contraseña</label>
+            <input [(ngModel)]="password" type="password" id="password" name="password"
+                placeholder="Ingresa tu contraseña" required>
+        </div>
+        <button type="submit" class="submit-btn">LOGIN</button>
+    </form>
+
+    @if (error){
+    <div style="color: red;">
+        {{error}}
+    </div>
+    }
+</body>

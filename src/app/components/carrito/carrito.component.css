@@ -1,0 +1,32 @@
+.btn-comprar {
+  background-color: #22d3ee; /* cyan-400 */
+  color: #1f2937; /* gris oscuro para texto negro suave */
+  padding: 0.75rem 1rem; /* py-3 px-4 */
+  border-radius: 0.5rem; /* rounded-lg */
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(34, 211, 238, 0.4);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.125rem; /* texto más grande */
+}
+
+.btn-comprar:hover {
+  background-color: #06b6d4; /* cyan-500 */
+  box-shadow: 0 6px 12px rgba(6, 182, 212, 0.6);
+  border-color: #0891b2; /* cyan-700 */
+  color: #111827; /* texto más oscuro */
+  transform: translateY(-2px);
+}
+
+.btn-comprar:active {
+  background-color: #0e7490; /* cyan-700 */
+  box-shadow: 0 3px 6px rgba(14, 116, 144, 0.7);
+  transform: translateY(0);
+}
+
+.btn-comprar:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.4);
+}

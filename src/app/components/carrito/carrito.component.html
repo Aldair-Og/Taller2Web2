@@ -1,0 +1,41 @@
+<div class="max-w-md mx-auto bg-white shadow-lg rounded-lg p-6">
+    <h3 class="text-2xl font-extrabold mb-6 border-b pb-2 text-gray-800">Tu Carrito</h3>
+
+    <div *ngIf="carrito.length === 0" class="text-center text-gray-400 italic py-10">
+        No tienes productos en el carrito.
+    </div>
+
+    <ul *ngIf="carrito.length > 0" class="divide-y divide-gray-200">
+        <li *ngFor="let prod of carrito" class="flex justify-between items-center py-3">
+            <span class="font-medium text-gray-700 truncate max-w-xs">{{ prod.descripcion }}</span>
+            <span class="font-semibold text-cyan-600">${{ prod.precio | number:'1.2-2' }}</span>
+
+            <button (click)="eliminarProducto(prod)"
+                class="ml-4 px-2 py-1 text-red-600 hover:text-red-800 font-semibold rounded border border-red-600 hover:bg-red-100 transition duration-200"
+                aria-label="Eliminar producto">
+                ✕
+            </button>
+        </li>
+    </ul>
+
+    <div *ngIf="carrito.length > 0" class="mt-6 border-t border-gray-200 pt-4 space-y-2 text-gray-700">
+        <p class="flex justify-between font-semibold text-gray-800">
+            <span>Subtotal:</span>
+            <span>${{ calcularSubtotal() | number:'1.2-2' }}</span>
+        </p>
+        <p class="flex justify-between text-sm">
+            <span>IVA (12%):</span>
+            <span>${{ calcularIVA() | number:'1.2-2' }}</span>
+        </p>
+        <p class="flex justify-between font-bold text-lg text-gray-900">
+            <span>Total:</span>
+            <span>${{ calcularTotal() | number:'1.2-2' }}</span>
+        </p>
+        <button (click)="comprar()" class="btn-comprar w-full mt-4">
+            Comprar
+        </button>
+
+
+
+    </div>
+</div>
